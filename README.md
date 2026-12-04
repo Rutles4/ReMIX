@@ -172,7 +172,7 @@ outside git.
 
 ## Supplemental code and data bundle
 
-`artifacts/code_and_data_supplement.zip` (1.7 MB) is provided alongside this
+`artifacts/code_and_data_supplement.zip` (17 MB) is provided alongside this
 repository and is intentionally gitignored.  It is a copy of the experiment
 code/data tree with `.git` removed.
 
