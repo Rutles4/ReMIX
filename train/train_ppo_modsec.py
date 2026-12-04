@@ -35,7 +35,7 @@ from torch.utils.data import BatchSampler, SubsetRandomSampler
 from tqdm import tqdm
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent  # /root/autodl-tmp/ppo_modsec_train
+ROOT = HERE.parent  # repository root
 CODE = ROOT / "core"
 if str(CODE) not in sys.path:
     sys.path.insert(0, str(CODE))

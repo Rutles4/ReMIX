@@ -2,25 +2,20 @@
 
 ## 1. LLM / API
 
-ReMIX uses any OpenAI-compatible chat-completions endpoint.  Create a local
-`api.env` from `api.env.example`:
-
-```bash
-cp api.env.example api.env
-```
+ReMIX uses any OpenAI-compatible chat-completions endpoint.  The repository ships a tracked `api.env` template with virtual URL and model
+placeholders.  Edit it directly; do not commit real credentials.
 
 | Variable | Required | Default | Meaning |
 | --- | --- | --- | --- |
 | `REMIX_API_KEY` | yes | - | API key |
-| `REMIX_BASE_URL` | yes | `https://api.openai.com/v1` | OpenAI-compatible base URL |
-| `REMIX_MODEL_GEN` | yes | `gpt-5.4-mini` | mutation model |
+| `REMIX_BASE_URL` | yes | `https://llm.example.invalid/v1` | OpenAI-compatible base URL (placeholder) |
+| `REMIX_MODEL_GEN` | yes | `example-generator` | mutation model (placeholder) |
 | `REMIX_MODEL_VER` | no | same as `REMIX_MODEL_GEN` | semantic verifier model |
 | `REMIX_REASONING_EFFORT` | no | unset | provider-specific reasoning control |
 | `REMIX_LLM_TIMEOUT` | no | `30` | request timeout in seconds |
 
 The same variables are read by the core attack (`core/llm_utils.py`) and the
-training environment (`train/waf_env_semantic.py`).  `api.env` is ignored by
-git; never commit it.
+training environment (`train/waf_env_semantic.py`).  `api.env` is a tracked template; never put real credentials in it.
 
 Check the endpoint before a long run:
 

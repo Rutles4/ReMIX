@@ -6,18 +6,18 @@ import re
 
 # ================= Configuration =================
 # All secrets and endpoint choices come from environment variables.
-# Copy api.env.example to api.env and source it, or export the variables.
+# Edit the tracked api.env template, or export the variables.
 
 API_KEY = os.environ.get("REMIX_API_KEY") or os.environ.get("REMIX_LLM_API_KEY", "")
 BASE_URL = (
     os.environ.get("REMIX_BASE_URL")
     or os.environ.get("REMIX_LLM_BASE_URL")
-    or "https://api.openai.com/v1"
+    or "https://llm.example.invalid/v1"
 )
 MODEL_GEN = (
     os.environ.get("REMIX_MODEL_GEN")
     or os.environ.get("REMIX_LLM_MODEL_GEN")
-    or "gpt-5.4-mini"
+    or "example-generator"
 )
 MODEL_VER = (
     os.environ.get("REMIX_MODEL_VER")

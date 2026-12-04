@@ -55,7 +55,7 @@ ReMIX/
 │   ├── README.md
 │   └── sqli_semantic_framework/
 ├── docs/
-├── api.env.example
+├── api.env
 ├── requirements.txt
 └── README.md
 ```
@@ -94,18 +94,18 @@ observation encoder; it is a standard 1.4 GB backbone and is not in the zip.
 
 ### 3. Configure the LLM endpoint
 
-Edit the provided `api.env` in the repository root (it is already present in
-this release).  If you cloned from git and `api.env` is absent, use
-`api.env.example` as the template.
+Edit the tracked `api.env` template in the repository root:
 
 ```bash
-REMIX_API_KEY=sk-...
-REMIX_BASE_URL=https://api.openai.com/v1
-REMIX_MODEL_GEN=gpt-5.4-mini
-REMIX_MODEL_VER=gpt-5.4-mini
+REMIX_API_KEY=replace-with-your-key
+REMIX_BASE_URL=https://llm.example.invalid/v1
+REMIX_MODEL_GEN=example-generator
+REMIX_MODEL_VER=example-verifier
 ```
 
-`api.env` is ignored by git.  `train/check_api.py` provides a fail-fast check:
+The URL and model names are virtual placeholders.  `api.env` is tracked, so do
+not commit real credentials; use environment variables for private runs.
+`train/check_api.py` provides a fail-fast check:
 
 ```bash
 python train/check_api.py

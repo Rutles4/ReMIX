@@ -24,7 +24,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent  # /root/autodl-tmp/ppo_modsec_train
+ROOT = HERE.parent  # repository root
 SOURCE = ROOT / "data" / "source"
 OUT_DIR = ROOT / "data"
 TARGET = "modsecurity_GET"

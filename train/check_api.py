@@ -38,8 +38,8 @@ def main() -> int:
         sys.path.insert(0, str(CORE))
 
     api_key = os.getenv("REMIX_API_KEY", "").strip()
-    base_url = os.getenv("REMIX_BASE_URL", "https://api.openai.com/v1").strip()
-    model = os.getenv("REMIX_MODEL_GEN", "gpt-5.4-mini").strip()
+    base_url = os.getenv("REMIX_BASE_URL", "https://llm.example.invalid/v1").strip()
+    model = os.getenv("REMIX_MODEL_GEN", "example-generator").strip()
 
     print(f"base_url = {base_url}")
     print(f"model    = {model}")
