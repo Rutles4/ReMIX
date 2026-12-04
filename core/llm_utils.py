@@ -5,8 +5,34 @@ import time
 import re
 
 # ================= Configuration =================
+def _load_local_env() -> None:
+    """Load repository api.env once, creating it from the tracked template."""
+    root = Path(__file__).resolve().parent.parent
+    env_path = root / "api.env"
+    example = root / "api.env.example"
+    if not env_path.exists() and example.exists():
+        try:
+            env_path.write_text(example.read_text(encoding="utf-8"), encoding="utf-8")
+        except OSError:
+            pass
+    if not env_path.exists():
+        return
+    for raw in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and value:
+            os.environ.setdefault(key, value)
+
+
+_load_local_env()
+
+
 # All secrets and endpoint choices come from environment variables.
-# Edit the tracked api.env template, or export the variables.
+# Edit api.env (auto-created from api.env.example), or export the variables.
 
 API_KEY = os.environ.get("REMIX_API_KEY") or os.environ.get("REMIX_LLM_API_KEY", "")
 BASE_URL = (

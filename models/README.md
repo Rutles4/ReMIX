@@ -6,10 +6,10 @@ artifact bundle); place them in this directory.
 
 | Archive | Contents |
 | --- | --- |
-| `reward_model_aggregate.7z` | `reward_model_aggregate/` (aggregate ADM-G) |
-| `reward_model_modsec.7z` | `reward_model_modsec/` (target ADM-S) |
-| `ppo_s.7z` | `ppo_s.pth` (PPO-S policy) |
-| `ppo_aggregate.7z` | `ppo_aggregate.pth` (aggregate PPO policy) |
+| [`reward_model_aggregate.7z`](https://github.com/Rutles4/ReMIX/releases/download/v1.0.0/reward_model_aggregate.7z) | `reward_model_aggregate/` (aggregate ADM-G) |
+| [`reward_model_modsec.7z`](https://github.com/Rutles4/ReMIX/releases/download/v1.0.0/reward_model_modsec.7z) | `reward_model_modsec/` (target ADM-S) |
+| [`ppo_s.7z`](https://github.com/Rutles4/ReMIX/releases/download/v1.0.0/ppo_s.7z) | `ppo_s.pth` (PPO-S policy) |
+| [`ppo_aggregate.7z`](https://github.com/Rutles4/ReMIX/releases/download/v1.0.0/ppo_aggregate.7z) | `ppo_aggregate.pth` (aggregate PPO policy) |
 
 ## Extract
 

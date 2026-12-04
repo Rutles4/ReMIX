@@ -55,7 +55,7 @@ ReMIX/
 │   ├── README.md
 │   └── sqli_semantic_framework/
 ├── docs/
-├── api.env
+├── api.env.example
 ├── requirements.txt
 └── README.md
 ```
@@ -94,7 +94,8 @@ observation encoder; it is a standard 1.4 GB backbone and is not in the zip.
 
 ### 3. Configure the LLM endpoint
 
-Edit the tracked `api.env` template in the repository root:
+The tracked `api.env.example` contains virtual URL/model placeholders.  On
+first use, the scripts create the ignored `api.env` from it automatically:
 
 ```bash
 REMIX_API_KEY=replace-with-your-key
@@ -103,8 +104,7 @@ REMIX_MODEL_GEN=example-generator
 REMIX_MODEL_VER=example-verifier
 ```
 
-The URL and model names are virtual placeholders.  `api.env` is tracked, so do
-not commit real credentials; use environment variables for private runs.
+Edit `api.env` locally; it is gitignored.  Do not commit real credentials.
 `train/check_api.py` provides a fail-fast check:
 
 ```bash
@@ -156,10 +156,10 @@ written by the reward-model trainer.
 
 | Path | Role |
 | --- | --- |
-| `models/reward_model_aggregate.7z` | aggregate ADM-G reward model |
-| `models/reward_model_modsec.7z` | target-specific ADM-S reward model |
-| `models/ppo_s.7z` | PPO-S final policy |
-| `models/ppo_aggregate.7z` | aggregate PPO final policy |
+| [`models/reward_model_aggregate.7z`](https://github.com/Rutles4/ReMIX/releases/download/v1.0.0/reward_model_aggregate.7z) | aggregate ADM-G reward model |
+| [`models/reward_model_modsec.7z`](https://github.com/Rutles4/ReMIX/releases/download/v1.0.0/reward_model_modsec.7z) | target-specific ADM-S reward model |
+| [`models/ppo_s.7z`](https://github.com/Rutles4/ReMIX/releases/download/v1.0.0/ppo_s.7z) | PPO-S final policy |
+| [`models/ppo_aggregate.7z`](https://github.com/Rutles4/ReMIX/releases/download/v1.0.0/ppo_aggregate.7z) | aggregate PPO final policy |
 | `models/reward_model_aggregate/` | extracted aggregate ADM-G, BERT regression |
 | `models/reward_model_modsec/` | extracted target ADM-S, BERT regression |
 | `models/ppo_s.pth` | extracted PPO-S final policy |
@@ -171,9 +171,9 @@ outside git.
 
 ## Supplemental code and data bundle
 
-`artifacts/code_and_data_supplement.zip` (17 MB) is provided alongside this
-repository and is intentionally gitignored.  It is a copy of the experiment
-code/data tree with `.git` removed.
+[`artifacts/code_and_data_supplement.zip`](https://github.com/Rutles4/ReMIX/releases/download/v1.0.0/code_and_data_supplement.zip)
+(17 MB) is provided as a release asset and is intentionally gitignored.  It is
+a copy of the experiment code/data tree with `.git` removed.
 
 ```bash
 unzip artifacts/code_and_data_supplement.zip
@@ -221,3 +221,11 @@ This release is intended for authorized WAF testing, benchmarking, and
 research on controlled local targets.  Do not use it against systems without
 explicit permission.  The WAF target, semantic backend, and API endpoint are
 external dependencies and are not bundled here.
+
+## License
+
+- Code: MIT (`LICENSE`).
+- Reward-model checkpoints: Apache License 2.0 (`MODEL_LICENSE.md`).
+- PPO checkpoints: MIT (`MODEL_LICENSE.md`).
+- Project-generated data: CC BY 4.0 (`DATA_LICENSE.md`).
+- Third-party components: see `NOTICE` and `LICENSES/`.

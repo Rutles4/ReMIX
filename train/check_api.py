@@ -15,10 +15,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ENV_PATH = ROOT / "api.env"
+ENV_EXAMPLE = ROOT / "api.env.example"
 CORE = ROOT / "core"
 
 
 def load_api_env() -> None:
+    if not ENV_PATH.exists() and ENV_EXAMPLE.exists():
+        try:
+            ENV_PATH.write_text(ENV_EXAMPLE.read_text(encoding="utf-8"), encoding="utf-8")
+        except OSError:
+            pass
     if not ENV_PATH.exists():
         return
     for raw in ENV_PATH.read_text(encoding="utf-8").splitlines():

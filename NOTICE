@@ -1,0 +1,25 @@
+ReMIX
+Copyright (c) 2026 ReMIX authors
+
+This product includes or depends on the following third-party components.
+The licenses below apply to those components, not to the ReMIX code as a whole.
+
+- BERT base uncased (bert-base-uncased), used as the initialization for the
+  reward-model checkpoints. License: Apache License 2.0.
+  https://huggingface.co/google-bert/bert-base-uncased
+
+- RoBERTa-large, used as the observation encoder and downloaded separately.
+  License: MIT.
+  https://huggingface.co/FacebookAI/roberta-large
+
+- OWASP ModSecurity Core Rule Set (CRS), used only as an external WAF target.
+  It is not bundled in this repository. License: Apache License 2.0.
+  https://coreruleset.org/
+
+- Python dependencies retain their own licenses. See requirements.txt and the
+  installed package metadata.
+
+The full Apache License 2.0 text is in LICENSES/Apache-2.0.txt.
+The MIT text is in LICENSE and LICENSES/MIT.txt.
+
+No third-party model or rule-set weights are relicensed by this notice.

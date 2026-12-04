@@ -2,8 +2,10 @@
 
 ## 1. LLM / API
 
-ReMIX uses any OpenAI-compatible chat-completions endpoint.  The repository ships a tracked `api.env` template with virtual URL and model
-placeholders.  Edit it directly; do not commit real credentials.
+ReMIX uses any OpenAI-compatible chat-completions endpoint.  The repository
+ships a tracked `api.env.example` with virtual URL and model placeholders.  On
+first use, the scripts copy it to the ignored `api.env`; edit that file
+locally.  Do not commit real credentials.
 
 | Variable | Required | Default | Meaning |
 | --- | --- | --- | --- |
@@ -15,7 +17,7 @@ placeholders.  Edit it directly; do not commit real credentials.
 | `REMIX_LLM_TIMEOUT` | no | `30` | request timeout in seconds |
 
 The same variables are read by the core attack (`core/llm_utils.py`) and the
-training environment (`train/waf_env_semantic.py`).  `api.env` is a tracked template; never put real credentials in it.
+training environment (`train/waf_env_semantic.py`).  `api.env` is local and gitignored; never put real credentials in `api.env.example`.
 
 Check the endpoint before a long run:
 

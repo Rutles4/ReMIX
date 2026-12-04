@@ -16,7 +16,7 @@ cd models
 7z x ppo_aggregate.7z
 cd ..
 bash models/download_roberta.sh
-# edit the tracked api.env template before running
+# edit the auto-created, gitignored api.env before running
 python train/check_api.py
 ```
 
