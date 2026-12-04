@@ -1,0 +1,31 @@
+# Secrets
+api.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local run artifacts
+runs/
+logs/
+tmp/
+.hf_cache/
+
+# Standard backbone (download separately)
+models/roberta-large/
+
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/
+
+# Model archives and extracted checkpoints
+models/*.zip
+models/ppo_*.pth
+models/reward_model_*/
+
+# Supplemental code/data bundle
+artifacts/code_and_data_supplement.zip
+artifacts/*.zip

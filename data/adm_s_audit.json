@@ -1,0 +1,12 @@
+{
+  "target": "modsecurity_GET",
+  "rows": 5304,
+  "blocked_n": 4828,
+  "allowed_n": 476,
+  "split_seed": 42,
+  "test_size": 0.1,
+  "train_n": 4773,
+  "validation_n": 531,
+  "split_matches_original_manifest": true,
+  "note": "Labels are copied from existing per-WAF measurements; no new WAF query."
+}

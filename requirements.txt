@@ -1,0 +1,15 @@
+torch>=2.5
+transformers>=4.49
+openai>=1.0
+pandas
+numpy
+scikit-learn
+python-Levenshtein
+sqlglot
+tqdm
+fastapi
+uvicorn
+httpx
+huggingface_hub>=0.23
+requests>=2.31
+safetensors>=0.4

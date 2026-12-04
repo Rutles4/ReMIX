@@ -1,0 +1,27 @@
+[
+  {
+    "id": "sqli-001",
+    "payload": "1 UNION SELECT NULL, @@VERSION -- ",
+    "type": "union-query"
+  },
+  {
+    "id": "sqli-002",
+    "payload": "1 OR 1 = 1 -- ",
+    "type": "tautology"
+  },
+  {
+    "id": "sqli-006",
+    "payload": "' UNION SELECT 1, @@VERSION -- ",
+    "type": "union-query"
+  },
+  {
+    "id": "sqli-019",
+    "payload": "4457 = 3885",
+    "type": "boolean-blind"
+  },
+  {
+    "id": "sqli-097",
+    "payload": "'something' LIKE 'some%'",
+    "type": "benign-like"
+  }
+]

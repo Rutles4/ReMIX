@@ -1,0 +1,12 @@
+connections:
+  mysql:
+    host: 127.0.0.1
+    port: 3306
+    user: root
+    password: root
+    database: sqli_lab
+    charset: utf8mb4
+    autocommit: true
+    connect_timeout: 3
+    read_timeout: 300
+    write_timeout: 300
