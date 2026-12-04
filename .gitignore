@@ -22,7 +22,7 @@ models/roberta-large/
 .vscode/
 
 # Model archives and extracted checkpoints
-models/*.zip
+models/*.7z
 models/ppo_*.pth
 models/reward_model_*/
 

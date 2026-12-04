@@ -10,10 +10,10 @@ Place the separately distributed model archives in `models/`, then:
 ```bash
 pip install -r requirements.txt
 cd models
-unzip reward_model_aggregate.zip
-unzip reward_model_modsec.zip
-unzip ppo_s.zip
-unzip ppo_aggregate.zip
+7z x reward_model_aggregate.7z
+7z x reward_model_modsec.7z
+7z x ppo_s.7z
+7z x ppo_aggregate.7z
 cd ..
 bash models/download_roberta.sh
 cp api.env.example api.env   # fill REMIX_API_KEY / REMIX_MODEL_GEN

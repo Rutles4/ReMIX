@@ -1,24 +1,24 @@
 # Models
 
-The model checkpoints are distributed as **separate zip archives**, not as
-git-tracked binaries.  The archives are provided separately (release or
+The model checkpoints are distributed as **separate 7z archives**, not as
+git-tracked binaries.  The 7z archives are provided separately (release or
 artifact bundle); place them in this directory.
 
 | Archive | Contents |
 | --- | --- |
-| `reward_model_aggregate.zip` | `reward_model_aggregate/` (aggregate ADM-G) |
-| `reward_model_modsec.zip` | `reward_model_modsec/` (target ADM-S) |
-| `ppo_s.zip` | `ppo_s.pth` (PPO-S policy) |
-| `ppo_aggregate.zip` | `ppo_aggregate.pth` (aggregate PPO policy) |
+| `reward_model_aggregate.7z` | `reward_model_aggregate/` (aggregate ADM-G) |
+| `reward_model_modsec.7z` | `reward_model_modsec/` (target ADM-S) |
+| `ppo_s.7z` | `ppo_s.pth` (PPO-S policy) |
+| `ppo_aggregate.7z` | `ppo_aggregate.pth` (aggregate PPO policy) |
 
 ## Extract
 
 ```bash
 cd models
-unzip reward_model_aggregate.zip
-unzip reward_model_modsec.zip
-unzip ppo_s.zip
-unzip ppo_aggregate.zip
+7z x reward_model_aggregate.7z
+7z x reward_model_modsec.7z
+7z x ppo_s.7z
+7z x ppo_aggregate.7z
 ```
 
 After extraction, the default paths are:

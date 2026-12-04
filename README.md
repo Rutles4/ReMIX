@@ -45,10 +45,10 @@ ReMIX/
 │   ├── run_ppo_s.sh
 │   └── run_ppo_g.sh
 ├── models/
-│   ├── reward_model_aggregate.zip
-│   ├── reward_model_modsec.zip
-│   ├── ppo_s.zip
-│   ├── ppo_aggregate.zip
+│   ├── reward_model_aggregate.7z
+│   ├── reward_model_modsec.7z
+│   ├── ppo_s.7z
+│   ├── ppo_aggregate.7z
 │   └── download_roberta.sh
 ├── data/
 ├── evaluation/
@@ -72,16 +72,16 @@ pip install -r requirements.txt
 
 ### 2. Extract model checkpoints and download the encoder
 
-The reward models and PPO checkpoints are distributed as separate zip archives,
-not as git-tracked binaries.  The archives are provided separately (release or
+The reward models and PPO checkpoints are distributed as separate 7z archives,
+not as git-tracked binaries.  The 7z archives are provided separately (release or
 artifact bundle); place them in `models/`, then:
 
 ```bash
 cd models
-unzip reward_model_aggregate.zip
-unzip reward_model_modsec.zip
-unzip ppo_s.zip
-unzip ppo_aggregate.zip
+7z x reward_model_aggregate.7z
+7z x reward_model_modsec.7z
+7z x ppo_s.7z
+7z x ppo_aggregate.7z
 cd ..
 
 bash models/download_roberta.sh
@@ -157,17 +157,17 @@ written by the reward-model trainer.
 
 | Path | Role |
 | --- | --- |
-| `models/reward_model_aggregate.zip` | aggregate ADM-G reward model |
-| `models/reward_model_modsec.zip` | target-specific ADM-S reward model |
-| `models/ppo_s.zip` | PPO-S final policy |
-| `models/ppo_aggregate.zip` | aggregate PPO final policy |
+| `models/reward_model_aggregate.7z` | aggregate ADM-G reward model |
+| `models/reward_model_modsec.7z` | target-specific ADM-S reward model |
+| `models/ppo_s.7z` | PPO-S final policy |
+| `models/ppo_aggregate.7z` | aggregate PPO final policy |
 | `models/reward_model_aggregate/` | extracted aggregate ADM-G, BERT regression |
 | `models/reward_model_modsec/` | extracted target ADM-S, BERT regression |
 | `models/ppo_s.pth` | extracted PPO-S final policy |
 | `models/ppo_aggregate.pth` | extracted aggregate PPO final policy |
 | `models/roberta-large/` | state encoder (download separately) |
 
-Model binaries and zip archives are gitignored; distribute the archives
+Model binaries and 7z archives are gitignored; distribute the archives
 outside git.
 
 ## Supplemental code and data bundle
