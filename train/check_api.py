@@ -23,6 +23,7 @@ def load_api_env() -> None:
     if not ENV_PATH.exists() and ENV_EXAMPLE.exists():
         try:
             ENV_PATH.write_text(ENV_EXAMPLE.read_text(encoding="utf-8"), encoding="utf-8")
+            ENV_PATH.chmod(0o600)
         except OSError:
             pass
     if not ENV_PATH.exists():

@@ -13,6 +13,7 @@ def _load_local_env() -> None:
     if not env_path.exists() and example.exists():
         try:
             env_path.write_text(example.read_text(encoding="utf-8"), encoding="utf-8")
+            env_path.chmod(0o600)
         except OSError:
             pass
     if not env_path.exists():
