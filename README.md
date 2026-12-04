@@ -94,10 +94,9 @@ observation encoder; it is a standard 1.4 GB backbone and is not in the zip.
 
 ### 3. Configure the LLM endpoint
 
-```bash
-cp api.env.example api.env
-# edit api.env
-```
+Edit the provided `api.env` in the repository root (it is already present in
+this release).  If you cloned from git and `api.env` is absent, use
+`api.env.example` as the template.
 
 ```bash
 REMIX_API_KEY=sk-...
