@@ -210,9 +210,11 @@ outside git.
 
 ## Supplemental code and data bundle
 
-[`artifacts/code_and_data_supplement.zip`](https://github.com/Rutles4/ReMIX/releases/download/v1.0.0/code_and_data_supplement.zip)
-(17 MB) is provided as a release asset and is intentionally gitignored.  It is
-a copy of the experiment code/data tree with `.git` removed.
+[`artifacts/code_and_data_supplement.zip`](artifacts/code_and_data_supplement.zip)
+is now tracked in the repository (about 13 MB) and is also attached to the
+[`v1.0.1` release](https://github.com/Rutles4/ReMIX/releases/download/v1.0.1/code_and_data_supplement.zip).
+It is a copy of the experiment code/data tree with `.git` removed and includes
+the fixed MySQL/SQLite rule-script validation mode and its ReMIX integration.
 
 ```bash
 unzip artifacts/code_and_data_supplement.zip

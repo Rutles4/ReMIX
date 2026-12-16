@@ -26,6 +26,6 @@ models/*.7z
 models/ppo_*.pth
 models/reward_model_*/
 
-# Supplemental code/data bundle
-artifacts/code_and_data_supplement.zip
+# Supplemental code/data bundle (the released supplement zip is tracked)
 artifacts/*.zip
+!artifacts/code_and_data_supplement.zip
