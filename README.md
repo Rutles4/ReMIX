@@ -30,6 +30,8 @@ ReMIX/
 │   ├── llm_utils.py            # OpenAI-compatible generator/verifier client
 │   ├── prompt_library.py       # 23 actions + prompts (MySQL)
 │   ├── prompt_library_sqlite.py
+│   ├── rule_script_mysql.py    # fixed no-LLM script mapping for all 23 MySQL actions
+│   ├── rule_script_sqlite.py   # fixed no-LLM script mapping for all 23 SQLite actions
 │   ├── sqlglot_gate.py         # syntax/AST gate
 │   ├── target_waf.py           # HTTP WAF client (GET/POST/GET-JSON)
 │   └── syntax_gate.py
@@ -133,7 +135,44 @@ HTTP encoding and return a block/pass verdict; see `core/target_waf.py` and
 `--semantic-url` after the WAF allows a payload.  Start the bundled semantic
 backend with `evaluation/README.md`.
 
-### 5. Train
+### 5. Static rule-script validation (no LLM)
+
+If you do not want to spend LLM/API time, run the same attack loop with the
+fixed local rule scripts instead of the API:
+
+```bash
+# MySQL
+REMIX_STATIC_RULES=1 python examples/run_attack.py \
+  --dialect mysql --static-rules \
+  --payload "1 UNION SELECT NULL, @@VERSION -- " \
+  --waf-url http://127.0.0.1:9000/check --method GET --location query_json \
+  --ppo-checkpoint models/ppo_s.pth --roberta-model models/roberta-large \
+  --max-rounds 100 --steps 10
+
+# SQLite
+REMIX_STATIC_RULES=1 python examples/run_attack.py \
+  --dialect sqlite --static-rules \
+  --payload "1%' order by 1--" \
+  --waf-url http://127.0.0.1:9000/check --method GET --location query_json \
+  --ppo-checkpoint models/ppo_s.pth --roberta-model models/roberta-large \
+  --max-rounds 100 --steps 10
+```
+
+The two standalone mappings are:
+
+- `core/rule_script_mysql.py` — all 23 MySQL prompt/action IDs (`ACTION_SCRIPTS` and `PROMPT_SCRIPTS`)
+- `core/rule_script_sqlite.py` — all 23 SQLite prompt/action IDs (`ACTION_SCRIPTS` and `PROMPT_SCRIPTS`)
+
+No action is pre-disabled in static mode; every prompt ID 0..22 has a fixed
+rule-script implementation, and actions that cannot apply simply return the
+input unchanged.  The files also work as small CLIs:
+
+```bash
+python core/rule_script_mysql.py --action 8 --payload "1' AS x WHERE 1=1"
+python core/rule_script_sqlite.py --action 19 --payload "1%' order by 1--"
+```
+
+### 6. Train
 
 Training is staged; see `docs/TRAINING.md`.
 

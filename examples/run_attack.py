@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -41,7 +42,11 @@ def main() -> None:
     parser.add_argument("--enable-internal-semantic", action="store_true",
                         help="also run ReMIX's own semantic comparator (requires --semantic-framework)")
     parser.add_argument("--semantic-framework", default=None)
+    parser.add_argument("--static-rules", action="store_true",
+                        help="use the fixed local MySQL/SQLite rule scripts instead of an LLM for fast validation")
     args = parser.parse_args()
+    if args.static_rules:
+        os.environ["REMIX_STATIC_RULES"] = "1"
 
     waf = TargetWAF(
         args.waf_url,

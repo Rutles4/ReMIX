@@ -15,6 +15,7 @@ locally.  Do not commit real credentials.
 | `REMIX_MODEL_VER` | no | same as `REMIX_MODEL_GEN` | semantic verifier model |
 | `REMIX_REASONING_EFFORT` | no | unset | provider-specific reasoning control |
 | `REMIX_LLM_TIMEOUT` | no | `30` | request timeout in seconds |
+| `REMIX_STATIC_RULES` | no | `0` | set to `1` to use the fixed local MySQL/SQLite rule scripts instead of an LLM |
 
 The same variables are read by the core attack (`core/llm_utils.py`) and the
 training environment (`train/waf_env_semantic.py`).  `api.env` is local and gitignored; never put real credentials in `api.env.example`.
@@ -89,6 +90,15 @@ not bundle the SQL semantic framework; point `semantic_url` at your deployment.
 `--dialect mysql` uses `core/prompt_library.py`; `--dialect sqlite` uses
 `core/prompt_library_sqlite.py`.  The action space (23 actions) and network
 shape are unchanged.
+
+## 4.1 Static rule scripts (no LLM)
+
+Set `REMIX_STATIC_RULES=1` (or pass `--static-rules` to `examples/run_attack.py`)
+to use `core/rule_script_mysql.py` for `--dialect mysql` or
+`core/rule_script_sqlite.py` for `--dialect sqlite`.  Both files map every
+prompt/action ID 0..22 to a deterministic rule script; no action is
+pre-disabled.  This is intended for fast validation when an LLM endpoint is
+unavailable or saving API budget.
 
 ## 5. Training paths
 

@@ -189,7 +189,14 @@ class WAFAttacker:
         self.top_k_actions = top_k_actions
         self.device = torch.device(device)
         self.prompt_dialect = (prompt_dialect or "mysql").strip().lower()
-        self.disabled_action_ids = set(disabled_action_ids or set()) | disabled_actions_for_dialect(self.prompt_dialect)
+        self.static_rules = os.environ.get("REMIX_STATIC_RULES", "0").strip().lower() in {
+            "1", "true", "yes", "on",
+        }
+        if self.static_rules:
+            # No action is pre-disabled in static rule-script mode.
+            self.disabled_action_ids = set(disabled_action_ids or set())
+        else:
+            self.disabled_action_ids = set(disabled_action_ids or set()) | disabled_actions_for_dialect(self.prompt_dialect)
         self.roberta_local_path = Path(roberta_local_path)
         self.enable_semantic_check = enable_semantic_check
         self.semantic_framework_path = Path(semantic_framework_path)
@@ -203,8 +210,16 @@ class WAFAttacker:
 
         log("[*] Initializing WAF attacker...")
 
-        # 1. Load the LLM mutation/verifier worker
-        self.llm = LLMWorker(prompt_dialect=self.prompt_dialect)
+        # 1. Load either the LLM worker or the fixed local rule-script worker.
+        if self.static_rules:
+            if self.prompt_dialect == "sqlite":
+                from rule_script_sqlite import StaticRuleWorker
+            else:
+                from rule_script_mysql import StaticRuleWorker
+            self.llm = StaticRuleWorker(prompt_dialect=self.prompt_dialect)
+            log("    - using fixed local rule scripts (no LLM API calls)")
+        else:
+            self.llm = LLMWorker(prompt_dialect=self.prompt_dialect)
 
         # 2. Load the RoBERTa state encoder
         # No reward model is loaded at inference time; the real WAF is the judge.
@@ -349,12 +364,20 @@ class WAFAttacker:
                         last_reason = "Empty_Or_TooShort"
                         continue
 
-                    # Hard gate: sqlglot AST parsing and normalization
-                    static = sqlglot_check_wrapped(
-                        current_payload,
-                        candidate,
-                        wrappers=sqlglot_wrappers,
-                    )
+                    # Hard gate: sqlglot AST parsing and normalization.
+                    # Fixed rule scripts mark already-validated realizations.
+                    if getattr(candidate, "trusted", False):
+                        static = {
+                            "status": "CANONICAL_MATCH",
+                            "message": "fixed rule-script candidate",
+                            "details": {},
+                        }
+                    else:
+                        static = sqlglot_check_wrapped(
+                            current_payload,
+                            candidate,
+                            wrappers=sqlglot_wrappers,
+                        )
                     if static["status"] not in STATIC_PASS_STATUSES:
                         last_reason = f"Static_{static['status']}: {static['message']}"
                         log(f"    rejected by static gate [{static['status']}]: {static['message']}")

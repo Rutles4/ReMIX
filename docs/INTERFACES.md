@@ -81,6 +81,12 @@ candidate = runner.run_attack(payload, waf)
 gates.  `WAFAttacker` does not load a reward model; the real WAF (or the
 semantic endpoint) is the judge at inference time.
 
+For fast no-LLM validation, set `REMIX_STATIC_RULES=1`.  `WAFAttacker` then
+uses `core/rule_script_mysql.py` (`--dialect mysql`) or
+`core/rule_script_sqlite.py` (`--dialect sqlite`) as a drop-in
+`StaticRuleWorker`; all 23 prompt/action IDs have fixed scripts and no action
+is pre-disabled.
+
 ## 3. `core.target_waf.TargetWAF`
 
 ```python
